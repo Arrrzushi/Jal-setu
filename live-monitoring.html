@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JalSetu - Live Raspberry Pi Monitoring</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Live monitoring specific styles */
+        .live-status {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .live-status.disconnected {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
+        .live-status.connecting {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .waiting-message {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+        
+        .waiting-message i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #10b981;
+        }
+        
+        .last-update {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Live Monitoring Header -->
+        <header class="top-bar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">JalSetu Live</span>
+                    <span class="logo-subtitle">ESP32/ESP8266 Real-time Monitoring</span>
+                </div>
+            </div>
+            <div class="top-actions">
+                <div class="live-status" id="connectionStatus">
+                    <i class="fas fa-circle pulse" id="statusIndicator"></i>
+                    <span id="statusText">Waiting for ESP32...</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="download-btn" onclick="window.close()">
+                    <i class="fas fa-times"></i>
+                    Close
+                </button>
+            </div>
+        </header>
+
+        <!-- Live Monitoring Dashboard -->
+        <main class="dashboard-grid">
+            <!-- Connection Status Panel -->
+            <section class="panel" style="grid-column: 1 / 13;">
+                <div class="panel-header">
+                    <h3><i class="fas fa-satellite-dish"></i> Raspberry Pi Connection Status</h3>
+                    <span class="panel-subtitle">Real-time connection monitoring</span>
+                </div>
+                <div id="connectionInfo" class="waiting-message">
+                    <div>
+                        <i class="fas fa-broadcast-tower pulse"></i>
+                        <h4>Waiting for ESP32 Data...</h4>
+                        <p>Make sure your ESP32/ESP8266 is powered on and connected to WiFi.</p>
+                        <div class="last-update" id="lastUpdate">No data received yet</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Sensor Data -->
+            <section class="panel sensor-panel" style="display: none;" id="sensorPanel">
+                <div class="panel-header">
+                    <h3>Live Raspberry Pi Sensors</h3>
+                    <span class="panel-subtitle">Real-time data from connected sensors</span>
+                </div>
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="sensor-icon ph-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="sensor-data">
+                            <div class="sensor-value" id="livePhValue">--</div>
+                            <div class="sensor-unit">pH Level</div>
+                            <div class="sensor-status" id="livePhStatus">Waiting...</div>
+                        </div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon temp-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="sensor-data">
+                            <div class="sensor-value" id="liveTempValue">--</div>
+                            <div class="sensor-unit">Temperature</div>
+                            <div class="sensor-status" id="liveTempStatus">Waiting...</div>
+                        </div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon cond-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="sensor-data">
+                            <div class="sensor-value" id="liveCondValue">--</div>
+                            <div class="sensor-unit">Conductivity (μS/cm)</div>
+                            <div class="sensor-status" id="liveCondStatus">Waiting...</div>
+                        </div>
+                    </div>
+                    <div class="sensor-card">
+                        <div class="sensor-icon turb-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="sensor-data">
+                            <div class="sensor-value" id="liveTurbValue">--</div>
+                            <div class="sensor-unit">Turbidity (NTU)</div>
+                            <div class="sensor-status" id="liveTurbStatus">Waiting...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Risk Assessment -->
+            <section class="panel disease-panel" style="display: none;" id="riskPanel">
+                <div class="panel-header">
+                    <h3>Live Risk Assessment</h3>
+                    <span class="panel-subtitle">Real-time disease risk analysis</span>
+                </div>
+                <div class="disease-content">
+                    <div class="risk-indicator" id="liveRiskIndicator">
+                        <div class="risk-level" id="liveRiskLevel">Waiting for Data</div>
+                        <div class="risk-description" id="liveRiskDescription">Connecting to Raspberry Pi sensors...</div>
+                        <div class="risk-score" id="liveRiskScore">Status: Initializing</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Data Log -->
+            <section class="panel" style="grid-column: 1 / 13; display: none;" id="dataLogPanel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-list"></i> Live Data Log</h3>
+                    <span class="panel-subtitle">Recent sensor readings from Raspberry Pi</span>
+                </div>
+                <div id="dataLog" style="max-height: 300px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9rem; background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                    <!-- Live data entries will appear here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="live-monitoring.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+{
+  "location": "Assam",
+  "last_updated": "2025-09-26T17:59:05.600350",
+  "current_values": {
+    "ph": 14.0,
+    "temperature": -10.0,
+    "conductivity": 447.7,
+    "turbidity": 8.9
+  },
+  "disease_predictions": {
+    "current_risk": "High",
+    "risk_distribution": {
+      "high": 0,
+      "medium": 0,
+      "low": 27
+    }
+  },
+  "time_series": [
+    {
+      "timestamp": "2025-09-26T17:47:52.131345",
+      "ph": 14.0,
+      "temperature": 0.3,
+      "conductivity": 444.4,
+      "turbidity": 2.4
+    },
+    {
+      "timestamp": "2025-09-26T17:48:04.026583",
+      "ph": 12.23,
+      "temperature": -10.0,
+      "conductivity": 446.0,
+      "turbidity": 3.0
+    },
+    {
+      "timestamp": "2025-09-26T17:48:16.095156",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 442.4,
+      "turbidity": 8.1
+    },
+    {
+      "timestamp": "2025-09-26T17:49:19.104055",
+      "ph": 12.01,
+      "temperature": -10.0,
+      "conductivity": 418.6,
+      "turbidity": 3.4
+    },
+    {
+      "timestamp": "2025-09-26T17:49:30.558039",
+      "ph": 11.5,
+      "temperature": -10.0,
+      "conductivity": 421.5,
+      "turbidity": 3.8
+    },
+    {
+      "timestamp": "2025-09-26T17:49:42.190374",
+      "ph": 12.06,
+      "temperature": -10.0,
+      "conductivity": 421.1,
+      "turbidity": 3.4
+    },
+    {
+      "timestamp": "2025-09-26T17:49:53.479856",
+      "ph": 13.78,
+      "temperature": -10.0,
+      "conductivity": 421.9,
+      "turbidity": 7.0
+    },
+    {
+      "timestamp": "2025-09-26T17:50:04.870772",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 440.4,
+      "turbidity": 8.2
+    },
+    {
+      "timestamp": "2025-09-26T17:51:23.807890",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 455.7,
+      "turbidity": 6.8
+    },
+    {
+      "timestamp": "2025-09-26T17:53:59.002426",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 455.3,
+      "turbidity": 8.8
+    },
+    {
+      "timestamp": "2025-09-26T17:54:10.262908",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 454.1,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:54:39.869575",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 452.5,
+      "turbidity": 8.8
+    },
+    {
+      "timestamp": "2025-09-26T17:54:51.116178",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 452.5,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:55:04.999350",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 451.7,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:56:20.512424",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 452.1,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:56:31.692460",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 451.3,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:56:42.899873",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 450.9,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:56:54.100963",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 450.9,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:57:05.415253",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 448.9,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:58:20.644017",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 447.7,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:58:32.022617",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 450.9,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:58:42.677490",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 449.3,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:58:54.139138",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 447.3,
+      "turbidity": 9.0
+    },
+    {
+      "timestamp": "2025-09-26T17:59:05.600350",
+      "ph": 14.0,
+      "temperature": -10.0,
+      "conductivity": 447.7,
+      "turbidity": 8.9
+    }
+  ],
+  "risk_alerts": [
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:56:20.512424",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:56:31.692460",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:56:42.899873",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:56:54.100963",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:57:05.415253",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:58:20.644017",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:58:32.022617",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:58:42.677490",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:58:54.139138",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    },
+    {
+      "id": 11,
+      "timestamp": "2025-09-26T17:59:05.600350",
+      "type": "water_quality",
+      "severity": "high",
+      "message": "Water quality risk level: High",
+      "location": "Assam"
+    }
+  ]
+}
