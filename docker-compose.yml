@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  jalsetu:
+    build: .
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./assam_dashboard_data.json:/app/assam_dashboard_data.json
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    container_name: jalsetu-water-monitoring
